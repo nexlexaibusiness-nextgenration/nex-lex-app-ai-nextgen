@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "jsx": "react-jsx" // Ensures JSX is handled for all JS files, even if not explicitly .jsx
+  },
+  "include": ["src"]
+}

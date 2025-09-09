@@ -1,0 +1,179 @@
+﻿import React from 'react';
+import { Rocket, BarChart2, ShieldCheck, Zap, ArrowRight, Star, Menu, X } from 'lucide-react';
+import { useState } from 'react';
+
+
+// Main Landing Page Component
+const App = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  
+  const testimonials = [
+    {
+      text: "NEXIS LEXIS has revolutionized how we use data. The AI insights are a game changer for our strategy.",
+      author: "Jane Doe, CEO",
+      company: "Innovate Labs"
+    },
+    {
+      text: "The real-time analytics are incredibly powerful and easy to understand. We've seen a massive boost in efficiency.",
+      author: "John Smith, CTO",
+      company: "Tech Solutions"
+    },
+    {
+      text: "The security features give us peace of mind. Our data has never been more secure and accessible.",
+      author: "Emily Chen, Data Analyst",
+      company: "Secure Analytics"
+    }
+  ];
+
+
+  const features = [
+    {
+      icon: <BarChart2 size={24} className="text-cyan-500" />,
+      title: "AI-Powered Insights",
+      description: "Harness the power of AI to uncover hidden patterns and trends in your business data."
+    },
+    {
+      icon: <Zap size={24} className="text-cyan-500" />,
+      title: "Real-time Analytics",
+      description: "Get instant access to live performance metrics and make informed decisions on the fly."
+    },
+    {
+      icon: <ShieldCheck size={24} className="text-cyan-500" />,
+      title: "Robust Security",
+      description: "Your data is protected with state-of-the-art security protocols and continuous monitoring."
+    }
+  ];
+
+
+  return (
+    <div className="bg-slate-950 text-slate-50 min-h-screen font-sans" style={{backgroundImage: 'radial-gradient(at 20% 80%, #1a202c, #0f172a, #020617)'}}>
+      {/* Navbar */}
+      <nav className="sticky top-0 z-50 bg-slate-900/50 backdrop-blur-md shadow-sm border-b border-slate-800">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+          <div className="flex items-center space-x-2">
+            <Rocket className="text-cyan-500" size={24} />
+            <span className="text-xl font-bold text-white">NEXIS LEXIS AI</span>
+          </div>
+
+
+          {/* Desktop Links */}
+          <div className="hidden md:flex space-x-8">
+            <a href="#features" className="text-slate-300 hover:text-cyan-500 transition-colors">Features</a>
+            <a href="#testimonials" className="text-slate-300 hover:text-cyan-500 transition-colors">Testimonials</a>
+            <a href="#" className="text-slate-300 hover:text-cyan-500 transition-colors">Pricing</a>
+          </div>
+
+
+          {/* Desktop CTA */}
+          <div className="hidden md:flex items-center space-x-4">
+            <a href="#" className="text-cyan-500 font-medium">Log In</a>
+            <button className="px-4 py-2 bg-cyan-600 text-white rounded-full shadow-md hover:bg-cyan-700 transition-colors">
+              Get Started
+            </button>
+          </div>
+
+
+          {/* Mobile Menu Button */}
+          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden text-slate-300">
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden bg-slate-900/80 px-4 pt-2 pb-4 border-t border-slate-800">
+            <div className="flex flex-col space-y-2">
+              <a href="#features" className="block px-3 py-2 text-slate-300 hover:bg-slate-800 rounded-lg">Features</a>
+              <a href="#testimonials" className="block px-3 py-2 text-slate-300 hover:bg-slate-800 rounded-lg">Testimonials</a>
+              <a href="#" className="block px-3 py-2 text-slate-300 hover:bg-slate-800 rounded-lg">Pricing</a>
+              <div className="border-t border-slate-800 my-2"></div>
+              <a href="#" className="block px-3 py-2 text-cyan-500 font-medium">Log In</a>
+              <button className="w-full px-3 py-2 bg-cyan-600 text-white rounded-lg shadow-md hover:bg-cyan-700 transition-colors">
+                Get Started
+              </button>
+            </div>
+          </div>
+        )}
+      </nav>
+
+
+      {/* Hero Section */}
+      <header className="py-20 lg:py-32 text-center container mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 className="text-4xl md:text-6xl font-extrabold leading-tight text-white">
+          The AI-Powered Platform for <br className="hidden md:inline" /> Your Business.
+        </h1>
+        <p className="mt-6 text-lg md:text-xl text-slate-300 max-w-2xl mx-auto">
+          NEXIS LEXIS AI provides powerful tools to analyze data, automate tasks, and drive your business forward with intelligent insights.
+        </p>
+        <div className="mt-8 flex justify-center space-x-4">
+          <button className="flex items-center gap-2 px-6 py-3 bg-cyan-600 text-white rounded-full shadow-lg hover:bg-cyan-700 transition-colors transform hover:scale-105">
+            Get Started <ArrowRight size={20} />
+          </button>
+          <a href="#features" className="flex items-center gap-2 px-6 py-3 border-2 border-slate-700 text-slate-300 rounded-full hover:bg-slate-800 transition-colors">
+            Learn More
+          </a>
+        </div>
+      </header>
+
+
+      {/* Features Section */}
+      <section id="features" className="py-20 bg-slate-900/50 backdrop-blur-sm border-t border-b border-slate-800">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-white">Built for Business Growth</h2>
+          <p className="mt-4 text-lg text-slate-300">
+            Discover the powerful features that make our platform the right choice.
+          </p>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            {features.map((feature, index) => (
+              <div key={index} className="bg-slate-900/70 p-8 rounded-2xl shadow-lg border border-slate-800 backdrop-blur-sm transform transition-transform hover:scale-105 duration-300">
+                <div className="inline-flex p-3 bg-cyan-900 rounded-full">
+                  {feature.icon}
+                </div>
+                <h3 className="mt-6 text-xl font-semibold text-white">{feature.title}</h3>
+                <p className="mt-2 text-slate-300">{feature.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
+      {/* Testimonials Section */}
+      <section id="testimonials" className="py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-white">What Our Customers Say</h2>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <div key={index} className="bg-slate-900/70 p-8 rounded-2xl shadow-xl border border-slate-800 backdrop-blur-sm">
+                <div className="flex justify-center mb-4 text-yellow-400">
+                  <Star size={20} fill="currentColor" />
+                  <Star size={20} fill="currentColor" />
+                  <Star size={20} fill="currentColor" />
+                  <Star size={20} fill="currentColor" />
+                  <Star size={20} fill="currentColor" />
+                </div>
+                <p className="italic text-slate-300">"{testimonial.text}"</p>
+                <div className="mt-4 text-center">
+                  <p className="font-semibold text-white">{testimonial.author}</p>
+                  <p className="text-sm text-slate-500">{testimonial.company}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
+      {/* Footer */}
+      <footer className="py-8 bg-slate-950 text-slate-400 text-center border-t border-slate-800">
+        <div className="container mx-auto px-4">
+          <p className="text-sm">&copy; 2024 NEXIS LEXIS AI. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+
+export default App;

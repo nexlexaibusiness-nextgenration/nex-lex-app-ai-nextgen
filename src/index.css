@@ -1,0 +1,125 @@
+/* src/index.css */
+
+/* Base TailwindCSS imports and directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Define your custom CSS variables for light and dark modes */
+:root {
+  /* Light Mode Colors (default) */
+  --color-background: #ffffff;      /* Main page background */
+  --color-text: #333333;            /* Main text color */
+  --color-primary: #1e3a8a;          /* Your primary brand color (e.g., blue-900) */
+  --color-on-primary: #ffffff;       /* Text color that goes on primary backgrounds */
+  --color-secondary: #4b5563;        /* A secondary text/icon color (e.g., gray-700) */
+  --color-border: #e2e8f0;          /* Light border */
+  --color-surface: #ffffff;          /* Background for cards, sections that are typically white */
+
+  /* Specific component colors for light mode */
+  --color-navbar-bg: #1a202c;       /* Dark background for navbar */
+  --color-navbar-text: #ffffff;      /* White text for navbar */
+  --color-footer-bg: #4a5568;       /* Darker gray for footer */
+  --color-footer-text: #cbd5e0;      /* Lighter text for footer */
+}
+
+/* Dark Mode Overrides - these values are applied when html.dark-mode is present */
+html.dark-mode {
+  --color-background: #1a202c;       /* Dark background */
+  --color-text: #e2e8f0;             /* Light text */
+  --color-primary: #60a5fa;           /* A lighter blue for dark mode primary */
+  --color-on-primary: #1e3a8a;        /* Darker text on primary in dark mode */
+  --color-secondary: #9ca3af;         /* Lighter gray for dark mode secondary */
+  --color-border: #4a5568;           /* Dark border */
+  --color-surface: #2d3748;          /* Darker surface for cards/sections */
+
+  /* Specific component colors for dark mode */
+  --color-navbar-bg: #000000;       /* Black for dark mode navbar */
+  --color-navbar-text: #ffffff;      /* White text for dark mode navbar */
+  --color-footer-bg: #1a202c;       /* Same as background for dark mode footer */
+  --color-footer-text: #e2e8f0;      /* Light text for dark mode footer */
+}
+
+/* Apply these global variables to the body */
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for theme change */
+  /* Ensure a minimum height so background covers entire viewport */
+  min-height: 100vh;
+}
+
+/* --- New Themed Helper Classes --- */
+/* These classes should be used in your React components instead of static Tailwind color classes */
+
+/* For primary application background (e.g., main content areas, page wrappers) */
+.themed-bg-page {
+  background-color: var(--color-background);
+  color: var(--color-text); /* Ensure text on this background also themes */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* For sections or cards that are typically lighter/white in light mode */
+.themed-bg-surface {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* For primary brand colors (e.g., headers, accents, buttons with primary background) */
+.themed-text-primary {
+  color: var(--color-primary);
+  transition: color 0.3s ease;
+}
+.themed-bg-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary); /* Text color that contrasts with primary background */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* For secondary gray text (e.g., descriptions, subtle hints) */
+.themed-text-secondary {
+  color: var(--color-secondary);
+  transition: color 0.3s ease;
+}
+
+/* For navigation bar specific styling */
+.themed-navbar-bg {
+    background-color: var(--color-navbar-bg);
+    color: var(--color-navbar-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* For footer specific styling */
+.themed-footer-bg {
+    background-color: var(--color-footer-bg);
+    color: var(--color-footer-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Basic example of how a button might adapt if not handled by a specific Button component */
+/* Note: Your custom Button component might need internal adjustments to fully respect these */
+button {
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Custom styles for your buttons to theme (these are more specific and might override general button) */
+/* Example for your Enroll/Register button on LandingPage if it still existed there */
+/* If you have a components/ui/buttons.jsx, you might need to apply these vars there */
+.bg-white.text-blue-900 {
+    background-color: var(--color-surface) !important; /* !important to override Tailwind defaults */
+    color: var(--color-primary) !important;
+}
+
+/* Example for your outline buttons (Login/Logout) */
+.text-white.border-white {
+    color: var(--color-text) !important;
+    border-color: var(--color-border) !important;
+}
+
+/* You may need to inspect your Button component in components/ui/buttons.jsx */
+/* to see how it applies styles and adjust it to use these CSS variables */
+/* or create more specific classes for buttons if they don't theme automatically */
